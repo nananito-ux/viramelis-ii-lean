@@ -1,0 +1,23 @@
+VIRAMELIS II local clean build
+2026-12-21 (UTC)
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fresh local project build using only pinned Mathlib dependency artifacts; no
+previous project .olean objects. All 206 substantive/audit project modules
+built from source, together with Solution.lean.
+lake build: Build completed successfully (5253 jobs). No warnings/errors.
+Standalone Challenge.lean: built successfully, exactly four intentional
+sorry warnings in the independent statement specification.
+Comparator statement bridge subsequently rebuilt with Solution and Challenge:
+Build completed successfully (2905 jobs); only the four intentional
+Challenge warnings. All four Solution theorem axiom audits are standard.
+The final standalone statement uses an explicit fold for circuit evaluation
+and gate-triple parsing, and an indexed header parser. Solution proves
+equality to the original evaluator, decoder and predicates.
+The final Challenge compiled with four expected sorry warnings; final Solution
+rebuild (2902 jobs) completed successfully with four standard axiom reports.
+Local build and audits do not constitute Palomar registration.
+
+Local Comparator reached the default-kernel replay after statement comparison
+and axiom checks; bwrap could not create NETLINK_ROUTE socket (operation not
+permitted). No independent comparator kernel pass claimed.

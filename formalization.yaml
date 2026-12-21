@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "VIRAMELIS II — polynomial verification and reductions for fixed-basis quantum readout"
+  description: >-
+    The graph-specified zero-error fixed-basis synthesis and checking predicates
+    are encoded on raw bit strings. Lean verifies a polynomial existential-universal
+    verifier for FIX and a polynomial verifier for the complement of CHECK, in the
+    standard Mathlib finite-stack machine model. It also verifies exact total
+    polynomial-time many-one reductions from explicit exists-forall MUX circuit
+    truth and circuit tautology, respectively. All four statements are separately
+    compared. The classical completeness of the two source languages is a
+    literature premise, not itself a mechanized result here.
+  authors: ["Viktor Diakin"]
+  responsible_maintainers: ["Viktor Diakin"]
+  license: CC-BY-4.0
+sources:
+  - title: "The Complexity of Choosing Local Bases for Zero-Error Quantum Readout"
+    authors: ["Viktor Diakin"]
+    id: "https://hexagonmath.org/2611.01068v1"
+    type: paper
+    location: "Theorem 1, the FIX and CHECK complexity claims; sections 2–5"
+    relationship: formalizes
+    note: "The construction, quantified verifier and bit-machine time proofs are formalized. The source completeness premise is standard and not mechanized here."
+    license: CC-BY-4.0
+    author_endorsement: participated
+classification:
+  arxiv: [cs.CC, quant-ph]
+  msc2020: ["68Q15", "68Q17", "81P68"]
+status:
+  scope: "The four compared declarations in Solution.lean and their dependencies contain zero proof holes. Challenge.lean is a separate, standalone statement specification with four intentional sorrys."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PalomarII.fix_membership
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarII.check_membership
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarII.fix_reduction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarII.check_reduction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT Dots (Nova; underlying model identifier unavailable)"]
+      framework: ChatGPT
+      tool_setup: "Lean 4.36.0, pinned Mathlib, standard finite-stack machine proofs, staged strict compilations and axiom audits."
+  notes: "AI-assisted formalization under the author's direction; no independent human peer review is claimed."
+fidelity:
+  divergences: >-
+    The statement file uses unary field lists, a rooted zero-flag graph layer,
+    and explicit deterministic Mathlib TM2 polynomial-time verifiers with
+    unambiguous multiword encodings. The decoder also permits degenerate one-vertex inputs; the manuscript assumes at least two vertices. It proves reductions from the two
+    explicitly defined circuit languages, not a fully mechanized proof of
+    Cook–Levin, Stockmeyer's theorem, or equivalence of all complexity-class
+    presentations. The separate structural promises, one-broadcast support
+    decoder, and quantum pair-separation results are available in the
+    substantive project and audited separately; not compared by this entry.
+    COL hardness, finite-round LOCC normal form, enumeration, FPT, and
+    explicit-list results are outside this registration.
+review:
+  status: self-assessed
+  notes: "Lean kernel replay and axiom audits; no independent human peer review is claimed."
