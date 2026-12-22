@@ -2,6 +2,10 @@
 
 [![Lean proofs](https://github.com/nananito-ux/viramelis-ii-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/nananito-ux/viramelis-ii-lean/actions/workflows/lean.yml) [![Palomar preflight](https://github.com/nananito-ux/viramelis-ii-lean/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/nananito-ux/viramelis-ii-lean/actions/workflows/palomar-preflight.yml)
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000033.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000033)
+
+**Palomar registration:** [PALOMAR-2026-12-22-000033 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000033&version=1), registered 22 December 2026 on the exact source commit [`155f097f188eda1fa2a365e5362b8ba963be7e3e`](https://github.com/nananito-ux/viramelis-ii-lean/tree/155f097f188eda1fa2a365e5362b8ba963be7e3e). The four comparator statements passed Lean and independent kernels con-ron and nanoda; the automated editorial review found no blocking problem. This registration does not establish novelty or human peer review.
+
 Formal development accompanying Viktor Diakin, *The Complexity of Choosing Local Bases for Zero-Error Quantum Readout*, Viramelis Laboratory, [Hexagon 2611.01068v1](https://hexagonmath.org/2611.01068v1) (25 Nov 2026).
 
 **Scope:** the paper-specific polynomial-verifier and many-one reduction arguments of Theorem 1, the structural graph and one-broadcast constructions, and the quantum pair-separation criteria of Lemma 2 in the stated normalized four-ray model. This repository does not formalize every result in the manuscript (in particular the separate COL hardness, finite-round LOCC normal form, enumeration results, FPT and explicit-list results are not claimed here). It is not a proof of novelty or peer review.
@@ -43,6 +47,6 @@ Author of the manuscript: Viktor Diakin. License: CC BY 4.0 (see LICENSE).
 
 ## Palomar statement specification
 
-`Challenge.lean` is standalone (only pinned Mathlib imports), with four intentional proof holes. Its explicit definitions reproduce the corresponding proof-project encodings; the standalone circuit evaluator and gate-triple parser use explicit folds and the source header parser uses indexed fields. Their equivalence to the original evaluator, decoder and source languages is proved in Solution.lean. `Solution.lean` supplies the four proved statements from the development. The Comparator configuration compares precisely these four statements, not the remaining results of the paper. The project is not registered at Palomar until a public entry is confirmed.
+`Challenge.lean` is standalone (only pinned Mathlib imports), with four intentional proof holes. Its explicit definitions reproduce the corresponding proof-project encodings; the standalone circuit evaluator and gate-triple parser use explicit folds and the source header parser uses indexed fields. Their equivalence to the original evaluator, decoder and source languages is proved in Solution.lean. `Solution.lean` supplies the four proved statements from the development. The Comparator configuration compares precisely these four statements, not the remaining results of the paper. The four comparator statements are registered at Palomar in the pinned record linked above.
 
 The separate Palomar preflight workflow calls the registry's pinned full reusable mechanical verification. A successful preflight is not a registry entry or peer review; registration is a separate author-authorized process.
